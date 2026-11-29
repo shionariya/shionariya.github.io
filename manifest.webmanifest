@@ -2,7 +2,7 @@
   "name": "ソロ軽貨帳",
   "short_name": "ソロ軽貨帳",
   "description": "黒ナンバー軽貨物の点呼・運行・収支ノート",
-  "start_url": "./",
+  "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",
   "background_color": "#101412",

@@ -1676,7 +1676,7 @@ html[data-tab="settings"] #head-date {
     populateProfile();
     showTab("today");
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-      navigator.serviceWorker.register("./sw.js?v=4").then((reg) => reg.update()).catch(() => {});
+      navigator.serviceWorker.register("./sw.js?v=5").then((reg) => reg.update()).catch(() => {});
     }
   }
 
@@ -1684,5 +1684,27 @@ html[data-tab="settings"] #head-date {
 })();
 
 </script>
+<script>
+  // Privacy-friendly visit counts only (GoatCounter). Never reads localStorage or form fields.
+  // Failures are silent and must not affect offline use.
+  window.goatcounter = {
+    path: function () {
+      try {
+        var p = (location.pathname || "/") + (location.search || "");
+        var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)
+          || window.navigator.standalone === true;
+        if (standalone && p.indexOf("source=pwa") === -1) {
+          p += (p.indexOf("?") >= 0 ? "&" : "?") + "source=pwa";
+        }
+        return p;
+      } catch (err) {
+        return (location.pathname || "/");
+      }
+    }
+  };
+</script>
+<script data-goatcounter="https://shionariya.goatcounter.com/count"
+        async
+        src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

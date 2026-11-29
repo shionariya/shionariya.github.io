@@ -1,4 +1,4 @@
-const CACHE = 'solo-keika-v4';
+const CACHE = 'solo-keika-v5';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-180.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -11,11 +11,16 @@ self.addEventListener('activate', (e) => {
 });
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  // Only handle same-origin app files. Never cache or intercept analytics (or other third-party) requests.
+  // Offline: let those requests fail normally; do not fall back to index.html.
+  let url;
+  try { url = new URL(e.request.url); } catch (err) { return; }
+  if (url.origin !== self.location.origin) return;
   e.respondWith(
     caches.match(e.request).then((hit) => {
       if (hit) return hit;
       return fetch(e.request).then((res) => {
-        if (res && res.ok && new URL(e.request.url).origin === location.origin) {
+        if (res && res.ok) {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(e.request, copy));
         }
