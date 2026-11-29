@@ -1,0 +1,19 @@
+{
+  "name": "ソロ軽貨帳",
+  "short_name": "ソロ軽貨帳",
+  "description": "黒ナンバー軽貨物の点呼・運行・収支ノート",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101412",
+  "theme_color": "#101412",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
